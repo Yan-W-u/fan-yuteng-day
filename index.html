@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>范宇腾的一天</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--desk:#191713;--paper:#e9dfc8;--paper2:#dccfae;--ink:#2f2a23;--muted:#776d5c;--red:#9a3d2e;--line:rgba(70,58,40,.18)}
+html,body{overflow-x:hidden}
+body{min-height:100vh;background:radial-gradient(900px 600px at 50% -10%,#383329,transparent 65%),linear-gradient(160deg,#211e19,#12110f);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+#dust{position:fixed;inset:0;pointer-events:none;opacity:.55}
+.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);animation:grain 7s steps(8) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(0,0)}}
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:42px 22px 70px}
+h1{color:#e8dfc9;font-size:clamp(30px,5vw,54px);letter-spacing:.14em;font-weight:900;text-align:center;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.tabs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0 34px}
+.tab,.btn{position:relative;overflow:hidden;border:0;cursor:pointer;font:inherit;font-weight:800;color:var(--ink);background:linear-gradient(180deg,#f2ead6,#ddd0ae);padding:13px 24px;clip-path:polygon(2% 8%,97% 0,100% 88%,94% 100%,4% 96%,0 18%);box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,1.6,.3,1),filter .2s}
+.tab:nth-child(1){transform:rotate(-1.4deg)}.tab:nth-child(2){transform:rotate(.8deg)}.tab:nth-child(3){transform:rotate(-.6deg)}
+.tab:hover,.btn:hover{filter:brightness(1.06)}
+.tab.on{background:linear-gradient(180deg,#b6503d,#8f3728);color:#f6ead2}
+.btn{font-size:18px;padding:15px 34px}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(154,61,46,.35) 55%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.page{display:none}
+.page.on{display:block;animation:portal .65s cubic-bezier(.16,1.2,.3,1)}
+@keyframes portal{0%{opacity:0;transform:scale(.82) rotate(-2deg);filter:blur(14px) saturate(2)}45%{opacity:1;transform:scale(1.025) rotate(.6deg);filter:blur(2px)}100%{transform:scale(1) rotate(0);filter:blur(0)}}
+.paper{position:relative;background:repeating-linear-gradient(180deg,transparent 0 35px,var(--line) 35px 36px),radial-gradient(500px 260px at var(--mx,50%) var(--my,30%),rgba(255,250,230,.75),transparent 60%),linear-gradient(165deg,#f0e7d0,#e2d5b6 55%,#d5c49c);clip-path:polygon(1% 2%,18% 0,42% 1.2%,68% 0,91% 1%,99% 4%,98.4% 30%,100% 58%,98.8% 86%,99.5% 97%,76% 100%,48% 98.8%,22% 100%,2% 98.5%,0 76%,1.2% 44%,0 16%);box-shadow:0 34px 70px rgba(0,0,0,.55);padding:clamp(30px,5vw,58px);transform-style:preserve-3d;will-change:transform}
+.paper:before{content:"";position:absolute;width:150px;height:38px;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);background:rgba(219,202,155,.55);backdrop-filter:blur(1px);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.paper:after{content:"";position:absolute;width:190px;height:190px;right:-55px;bottom:-70px;border:16px solid rgba(126,82,38,.13);border-radius:50%;filter:blur(1px);pointer-events:none}
+.verdict{font-size:clamp(76px,15vw,168px);line-height:1;font-weight:950;letter-spacing:.08em;text-align:center;margin:8px 0 22px}
+.meta{display:flex;justify-content:center;gap:clamp(18px,6vw,70px);flex-wrap:wrap;color:var(--muted);font-size:18px;font-weight:700}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.scene{max-width:760px;margin:6px auto 4px;filter:drop-shadow(0 18px 18px rgba(60,45,25,.25))}
+.scene svg{width:100%;height:auto;display:block;overflow:visible}
+#blanket{transition:transform .55s cubic-bezier(.2,1.5,.3,1)}
+#hair{transition:opacity .4s,transform .55s}
+.glitch{animation:gl .32s steps(3)}
+@keyframes gl{0%{transform:translate(0)}33%{transform:translate(-7px,2px) skewX(-3deg);filter:hue-rotate(35deg)}66%{transform:translate(6px,-2px) skewX(2deg)}100%{transform:translate(0)}}
+.center{text-align:center;margin-top:26px}
+.count{margin-top:16px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.records{max-width:520px;margin:34px auto 0;border-top:2px dashed rgba(70,58,40,.35)}
+.records div{display:flex;justify-content:space-between;padding:13px 8px;border-bottom:1px dashed rgba(70,58,40,.28);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer{display:flex;justify-content:center;gap:clamp(10px,4vw,38px);flex-wrap:wrap;margin:20px 0 8px}
+.timer div{text-align:center;min-width:96px}
+.timer b{display:block;font-size:clamp(52px,10vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.timer span{color:var(--muted);font-weight:800}
+.date{text-align:center;font-size:26px;font-weight:900;letter-spacing:.18em;margin-bottom:14px}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px;margin:36px auto 0}
+.status div{padding:24px 12px;text-align:center;font-size:clamp(17px,2.6vw,25px);font-weight:900;color:#8b7f6a;background:rgba(255,252,240,.35);clip-path:polygon(3% 6%,96% 0,100% 90%,92% 100%,5% 95%,0 20%);transition:.35s}
+.status div.now{color:#f7ecd4;background:linear-gradient(160deg,#a84432,#7e2f22);transform:rotate(-1.5deg) scale(1.07);box-shadow:0 18px 34px rgba(110,40,25,.35)}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,9,8,.62);backdrop-filter:blur(5px);z-index:9;padding:20px}
+.modal.on{display:grid}
+.modal div{background:linear-gradient(165deg,#f0e7d0,#dccda9);padding:46px 42px;font-size:clamp(26px,5vw,44px);font-weight:950;text-align:center;clip-path:polygon(2% 5%,97% 0,100% 92%,93% 100%,4% 96%,0 16%);box-shadow:0 30px 70px rgba(0,0,0,.6);animation:portal .45s cubic-bezier(.16,1.4,.3,1)}
+@media(max-width:640px){.status{grid-template-columns:1fr}.timer div{min-width:64px}.wrap{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas><div class="grain"></div>
+<main class="wrap">
+<h1>范宇腾的一天</h1>
+<nav class="tabs">
+<button class="tab on" data-p="wake">早起了吗</button>
+<button class="tab" data-p="clean">打扫卫生了吗</button>
+<button class="tab" data-p="shower">多久没洗澡了</button>
+</nav>
+
+<section class="page on" id="wake"><div class="paper tilt">
+<div class="verdict scramble">没有</div>
+<div class="scene" id="scene"><svg viewBox="0 0 760 360" role="img">
+<defs><filter id="rough"><feTurbulence baseFrequency=".018" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
+<g filter="url(#rough)" stroke="#373026" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 292 Q380 268 700 292" fill="none" opacity=".45"/>
+<path d="M92 238 Q110 176 190 184 Q252 190 258 244 Q190 268 104 258Z" fill="#cfc3a5"/>
+<path d="M104 252 Q360 222 668 248 L650 300 Q370 322 122 300Z" fill="#8d8271"/>
+<g id="hair"><path d="M205 188 q-18-42 12-48 q2-28 30-18 q20-24 38 2 q30-8 30 24 q24 12 2 38 q-58 24-112 2Z" fill="#29241f"/></g>
+<g id="blanket"><path d="M170 252 Q205 142 330 132 Q520 118 626 190 Q676 226 662 258 Q430 286 188 272Z" fill="#6f7a76"/>
+<path d="M238 238 Q330 168 470 164 M300 258 Q420 196 570 202" fill="none" stroke="#55615c" stroke-width="5" opacity=".7"/></g>
+<path d="M646 252 h62 M658 252 v48 M696 252 v48" fill="none"/>
+<circle cx="678" cy="218" r="34" fill="#a84432"/><circle cx="678" cy="218" r="25" fill="#eee3c8"/>
+<path d="M678 218 L678 200 M678 218 L692 226 M652 192 l-14-16 M704 192 l14-16" fill="none" stroke-width="5"/>
+<path d="M120 318 q36-18 62 2 q-30 16-62-2Z M560 324 q42-20 70 0 q-34 18-70 0Z" fill="#776b58"/>
+</g></svg></div>
+<div class="center"><button class="btn magnetic" id="shout">喊他起床</button>
+<div class="count">喊了 <span id="shouts">0</span> 次　/　回应 0 次</div></div>
+<div class="records" id="records"></div>
+</div></section>
+
+<section class="page" id="clean"><div class="paper tilt">
+<div class="verdict scramble">没有</div>
+<div class="scene"><svg viewBox="0 0 760 330"><g filter="url(#rough)" stroke="#373026" stroke-width="6" stroke-linecap="round">
+<path d="M330 42 L392 224" fill="none"/><path d="M392 224 q-58 54-92 76 M392 224 q-22 66-34 88 M392 224 q18 66 22 90 M392 224 q52 48 82 72" fill="none"/>
+<path d="M512 150 q58-14 104 0 l-14 150 q-38 16-76 0Z" fill="#7d7465"/><circle cx="548" cy="205" r="6" fill="#373026"/><circle cx="584" cy="205" r="6" fill="#373026"/>
+<path d="M92 300 q380-26 610 0" fill="none" opacity=".45"/><circle cx="190" cy="282" r="24" fill="#a99a80"/><circle cx="238" cy="292" r="17" fill="#b7a888"/>
+</g></svg></div>
+<div class="center"><button class="btn magnetic urge">催他打扫</button></div>
+</div></section>
+
+<section class="page" id="shower"><div class="paper tilt">
+<div class="date">12月12日</div>
+<div class="timer">
+<div><b id="d">0</b><span>天</span></div><div><b id="h">0</b><span>时</span></div><div><b id="m">0</b><span>分</span></div><div><b id="s">0</b><span>秒</span></div>
+</div>
+<div class="status"><div id="st0">还说得过去</div><div id="st1">宿舍什么东西馊了</div><div id="st2">宿舍死了人了吗？</div></div>
+<div class="center"><button class="btn magnetic urge">催一催</button></div>
+</div></section>
+</main>
+<div class="modal" id="modal"><div>叫不动，家里死了妈的。</div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const records=[["12月23日","8:08"],["12月24日","8:11"]];
+$("#records").innerHTML=records.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+function scramble(el){const target=el.dataset.t||el.textContent;el.dataset.t=target;const chars="没有起床集合打扫洗澡死了";let i=0;const iv=setInterval(()=>{el.textContent=[...target].map((c,j)=>j<i?c:chars[Math.random()*chars.length|0]).join("");i+=.45;if(i>target.length){el.textContent=target;clearInterval(iv)}},42)}
+function show(id){$$(".page").forEach(p=>p.classList.toggle("on",p.id===id));$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.p===id));const v=$("#"+id+" .scramble");if(v)scramble(v);history.replaceState(null,"","#"+id)}
+$$(".tab").forEach(t=>t.onclick=e=>{ripple(e,t);show(t.dataset.p)});
+const start=location.hash.slice(1);if(["wake","clean","shower"].includes(start))show(start);else scramble($(".scramble"));
+function tick(){const n=new Date();
+let diff=Math.max(0,n-new Date(2026,11,12,20,0,0));const d=diff/864e5|0;diff%=864e5;const h=diff/36e5|0;diff%=36e5;const m=diff/6e4|0,s=diff%6e4/1e3|0;
+$("#d").textContent=d;$("#h").textContent=h;$("#m").textContent=m;$("#s").textContent=s;
+[0,1,2].forEach(i=>$("#st"+i).classList.toggle("now",i===(d<=3?0:d<=7?1:2)))}
+tick();setInterval(tick,1000);
+let shouts=0;
+$("#shout").onclick=e=>{ripple(e,e.currentTarget);shouts++;$("#shouts").textContent=shouts;
+const depth=Math.min(shouts,6);$("#blanket").style.transform=`translate(${-depth*7}px,${-depth*8}px) scale(${1+depth*.018})`;
+$("#hair").style.opacity=Math.max(0,1-depth*.22);$("#hair").style.transform=`translateY(${depth*5}px)`;
+const sc=$("#scene");sc.classList.remove("glitch");void sc.offsetWidth;sc.classList.add("glitch")};
+$$(".urge").forEach(b=>b.onclick=e=>{ripple(e,b);$("#modal").classList.add("on")});
+$("#modal").onclick=()=>$("#modal").classList.remove("on");
+function ripple(e,el){const r=el.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";const size=Math.max(r.width,r.height)*2.2;s.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${size}px;height:${size}px`;el.appendChild(s);setTimeout(()=>s.remove(),720)}
+$$(".magnetic").forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22}px)`};b.onmouseleave=()=>b.style.transform=""});
+$$(".tilt").forEach(card=>{card.onmousemove=e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");card.style.transform=`perspective(1100px) rotateX(${(0.5-y)*3.2}deg) rotateY(${(x-0.5)*4}deg)`};card.onmouseleave=()=>card.style.transform=""});
+const cv=$("#dust"),ctx=cv.getContext("2d");let W,H,ps=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,v:Math.random()*.28+.05,o:Math.random()*.55+.12}))}
+resize();addEventListener("resize",resize);
+(function draw(){ctx.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;p.x+=Math.sin(p.y*.012)*.14;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(232,220,190,${p.o})`;ctx.fill()}requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
