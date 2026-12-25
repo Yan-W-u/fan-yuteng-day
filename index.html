@@ -109,7 +109,7 @@ h1{color:#e8dfc9;font-size:clamp(30px,5vw,54px);letter-spacing:.14em;font-weight
 <div class="modal" id="modal"><div>叫不动，家里死了妈的。</div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const records=[["12月23日","8:08"],["12月24日","8:11"]];
+const records=[["12月23日","8:08"],["12月24日","8:11"],["12月25日","8:07"]];
 $("#records").innerHTML=records.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
 function scramble(el){const target=el.dataset.t||el.textContent;el.dataset.t=target;const chars="没有起床集合打扫洗澡死了";let i=0;const iv=setInterval(()=>{el.textContent=[...target].map((c,j)=>j<i?c:chars[Math.random()*chars.length|0]).join("");i+=.45;if(i>target.length){el.textContent=target;clearInterval(iv)}},42)}
 function show(id){$$(".page").forEach(p=>p.classList.toggle("on",p.id===id));$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.p===id));const v=$("#"+id+" .scramble");if(v)scramble(v);history.replaceState(null,"","#"+id)}
