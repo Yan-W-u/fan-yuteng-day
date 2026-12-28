@@ -35,6 +35,14 @@ h1{color:#e8dfc9;font-size:clamp(30px,5vw,54px);letter-spacing:.14em;font-weight
 .scene svg{width:100%;height:auto;display:block;overflow:visible}
 #blanket{transition:transform .55s cubic-bezier(.2,1.5,.3,1)}
 #hair{transition:opacity .4s,transform .55s}
+#sitting,#standing{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .9s cubic-bezier(.2,1.4,.3,1);transform-origin:380px 260px}
+#standing{transform:translate(60px,10px)}
+.stage1 #sitting{opacity:1;transform:translateY(0)}
+.stage1 #hair{opacity:0!important}
+.stage2 #sitting{opacity:0;transform:translateY(10px)}
+.stage2 #standing{opacity:1;transform:translate(0,0)}
+.stage2 #blanket{transform:translate(0,14px) scale(.96,.82)!important}
+.stage2 #hair{opacity:0!important}
 .glitch{animation:gl .32s steps(3)}
 @keyframes gl{0%{transform:translate(0)}33%{transform:translate(-7px,2px) skewX(-3deg);filter:hue-rotate(35deg)}66%{transform:translate(6px,-2px) skewX(2deg)}100%{transform:translate(0)}}
 .center{text-align:center;margin-top:26px}
@@ -77,6 +85,8 @@ h1{color:#e8dfc9;font-size:clamp(30px,5vw,54px);letter-spacing:.14em;font-weight
 <g id="hair"><path d="M205 188 q-18-42 12-48 q2-28 30-18 q20-24 38 2 q30-8 30 24 q24 12 2 38 q-58 24-112 2Z" fill="#29241f"/></g>
 <g id="blanket"><path d="M170 252 Q205 142 330 132 Q520 118 626 190 Q676 226 662 258 Q430 286 188 272Z" fill="#6f7a76"/>
 <path d="M238 238 Q330 168 470 164 M300 258 Q420 196 570 202" fill="none" stroke="#55615c" stroke-width="5" opacity=".7"/></g>
+<g id="sitting"><circle cx="262" cy="118" r="42" fill="#d9b48f"/><path d="M222 108 q6-44 44-42 q42 2 38 44 q-16-22-40-20 q-26 2-42 18Z" fill="#29241f"/><circle cx="248" cy="120" r="4" fill="#373026"/><circle cx="278" cy="120" r="4" fill="#373026"/><path d="M250 140 q14 6 26 0" fill="none" stroke-width="4"/><path d="M214 250 Q218 162 262 156 Q310 162 314 250Z" fill="#a84432"/><path d="M220 196 q-34 22-40 54 M308 196 q34 22 40 54" fill="none"/></g>
+<g id="standing"><circle cx="560" cy="66" r="38" fill="#d9b48f"/><path d="M524 58 q6-40 40-38 q38 2 34 40 q-14-20-36-18 q-24 2-38 16Z" fill="#29241f"/><circle cx="548" cy="68" r="4" fill="#373026"/><circle cx="574" cy="68" r="4" fill="#373026"/><path d="M550 86 q12 6 22 0" fill="none" stroke-width="4"/><path d="M516 210 Q520 112 560 106 Q602 112 606 210Z" fill="#3f5a6b"/><path d="M522 140 q-36 28-42 70 M600 140 q36 28 42 70" fill="none"/><path d="M524 210 h76 l6 96 h-34 l-12-70 l-12 70 h-34Z" fill="#4a4238"/><path d="M506 308 h48 M574 308 h48" fill="none"/></g>
 <path d="M646 252 h62 M658 252 v48 M696 252 v48" fill="none"/>
 <circle cx="678" cy="218" r="34" fill="#a84432"/><circle cx="678" cy="218" r="25" fill="#eee3c8"/>
 <path d="M678 218 L678 200 M678 218 L692 226 M652 192 l-14-16 M704 192 l14-16" fill="none" stroke-width="5"/>
@@ -109,7 +119,7 @@ h1{color:#e8dfc9;font-size:clamp(30px,5vw,54px);letter-spacing:.14em;font-weight
 <div class="modal" id="modal"><div>叫不动，家里死了妈的。</div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const records=[["12月23日","8:08"],["12月24日","8:11"],["12月25日","8:07"]];
+const records=[["12月23日","8:08"],["12月24日","8:11"],["12月25日","8:07"],["12月28日","8:03"]];
 $("#records").innerHTML=records.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
 function scramble(el){const target=el.dataset.t||el.textContent;el.dataset.t=target;const chars="没有起床集合打扫洗澡死了";let i=0;const iv=setInterval(()=>{el.textContent=[...target].map((c,j)=>j<i?c:chars[Math.random()*chars.length|0]).join("");i+=.45;if(i>target.length){el.textContent=target;clearInterval(iv)}},42)}
 function show(id){$$(".page").forEach(p=>p.classList.toggle("on",p.id===id));$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.p===id));const v=$("#"+id+" .scramble");if(v)scramble(v);history.replaceState(null,"","#"+id)}
@@ -124,7 +134,7 @@ let shouts=0;
 $("#shout").onclick=e=>{ripple(e,e.currentTarget);shouts++;$("#shouts").textContent=shouts;
 const depth=Math.min(shouts,6);$("#blanket").style.transform=`translate(${-depth*7}px,${-depth*8}px) scale(${1+depth*.018})`;
 $("#hair").style.opacity=Math.max(0,1-depth*.22);$("#hair").style.transform=`translateY(${depth*5}px)`;
-const sc=$("#scene");sc.classList.remove("glitch");void sc.offsetWidth;sc.classList.add("glitch")};
+const sc=$("#scene");sc.classList.remove("glitch");void sc.offsetWidth;sc.classList.add("glitch");if(shouts>=60){sc.classList.add("stage2");sc.classList.remove("stage1")}else if(shouts>=30){sc.classList.add("stage1")}};
 $$(".urge").forEach(b=>b.onclick=e=>{ripple(e,b);$("#modal").classList.add("on")});
 $("#modal").onclick=()=>$("#modal").classList.remove("on");
 function ripple(e,el){const r=el.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";const size=Math.max(r.width,r.height)*2.2;s.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${size}px;height:${size}px`;el.appendChild(s);setTimeout(()=>s.remove(),720)}
